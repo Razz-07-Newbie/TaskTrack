@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTrack</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+            <h1 class="app-name">TaskTrack</h1>
+            <div class="notification-bell">
+    <i class="fa-regular fa-bell"></i>
+    <span class="unread-dot hidden"></span>
+</div>
+<div id="notification-panel" class="notification-panel hidden">
+    <h4>Notifications</h4>
+    <ul id="notification-list">
+        </ul>
+</div>
+        </header>
+
+        <div class="app-body">
+            <aside class="sidebar">
+                <div class="category-adder">
+                    <input type="text" id="new-category-input" placeholder="New Category...">
+                    <button id="add-category-btn">Add</button>
+                </div>
+                <ul id="category-list" class="category-list">
+                    </ul>
+                <div class="progress-section">
+                    <p>Today's Progress</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                    <span id="progress-percent">0%</span>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="task-adder">
+                    <input type="text" id="new-task-input" placeholder="Type a new task...">
+                    <input type="time" id="new-task-time">
+                    <button id="add-task-btn">Add Task</button>
+                </div>
+                
+                <div class="task-display-area">
+                    <h3 id="active-category-title">All Tasks</h3>
+                    <ul id="task-list" class="task-list">
+                        </ul>
+                    <h3 class="completed-title">Completed</h3>
+                    <ul id="completed-list" class="task-list completed">
+                        </ul>
+                </div>
+            </main>
+        </div>
+
+        <footer class="app-footer">
+            <p id="quote">"The secret of getting ahead is getting started."</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

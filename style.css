@@ -1,0 +1,307 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #4a90e2; /* A vibrant blue */
+    --secondary-color: #50c878; /* A friendly green for progress */
+    --background-color: #f8f9fa;
+    --container-bg: #ffffff;
+    --text-color: #343a40;
+    --subtle-text-color: #adb5bd;
+    --border-color: #e9ecef;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh;
+    background: var(--container-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+input, button {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+button {
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo, .notification-bell {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.app-name {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* --- App Body Layout --- */
+.app-body {
+    display: flex;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 280px;
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.category-adder {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+#new-category-input {
+    flex: 1;
+    margin-right: 10px;
+}
+
+#add-category-btn {
+    padding: 0 15px;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1; /* Allows list to grow */
+}
+
+.category-item {
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.category-item.active, .category-item:hover {
+    background-color: #eef5fc;
+}
+
+.category-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.progress-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background: var(--border-color);
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--secondary-color);
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out;
+}
+
+#progress-percent {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-adder {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+#new-task-input { flex: 1; }
+#add-task-btn { padding: 0 20px; }
+
+.task-display-area {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-top: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.task-text { flex: 1; }
+.task-time {
+    font-size: 0.9rem;
+    color: var(--subtle-text-color);
+    margin: 0 15px;
+}
+
+.delete-task-btn {
+    background: none;
+    border: none;
+    color: var(--subtle-text-color);
+    font-size: 1.1rem;
+}
+.delete-task-btn:hover { color: #e74c3c; }
+
+.task-list.completed .task-item {
+    background-color: #fdfdfd;
+    opacity: 0.6;
+}
+.task-list.completed .task-text {
+    text-decoration: line-through;
+}
+.completed-title {
+    margin-top: 30px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 20px;
+    color: var(--subtle-text-color);
+}
+
+
+/* --- Footer --- */
+.app-footer {
+    padding: 15px 25px;
+    text-align: center;
+    font-style: italic;
+    color: #6c757d;
+    border-top: 1px solid var(--border-color);
+}
+/* --- Notification Styles --- */
+.notification-bell {
+    position: relative; /* Needed for positioning the dot */
+    cursor: pointer;
+}
+
+.unread-dot {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.notification-panel {
+    position: absolute;
+    top: 65px; /* Position below the header */
+    right: 20px;
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 10px;
+}
+
+.notification-panel h4 {
+    margin: 0 0 10px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#notification-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notification-item {
+    padding: 10px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-time {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--subtle-text-color);
+    margin-top: 4px;
+}
+
+/* Helper class to hide elements */
+.hidden {
+    display: none;
+}
